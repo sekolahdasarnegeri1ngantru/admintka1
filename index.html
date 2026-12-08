@@ -1992,12 +1992,12 @@
     <div class="content-container" style="max-width:1140px;">
       <div class="card" style="background:linear-gradient(135deg, #1e3a8a, #1d4ed8); color:#fff; border:none;">
         <h2 id="studentWelcomeTitle" style="font-size:20px; font-weight:800; margin-bottom:4px;">Selamat Datang, Peserta!</h2>
-        <p id="studentWelcomeMeta" style="font-size:13.5px; color:#dbeafe;">Pastikan koneksi internet stabil dan periksa jadwal ujian yang tersedia untuk kelas Anda di bawah ini.</p>
+        <p id="studentWelcomeMeta" style="font-size:13.5px; color:#dbeafe;">Pastikan koneksi internet stabil dan periksa jadwal simulasi yang tersedia untuk lembaga Anda di bawah ini.</p>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title"><i class="fa-solid fa-laptop-code" style="color:var(--primary);"></i> Daftar Ujian Tersedia Untuk Kelas Anda</div>
+          <div class="card-title"><i class="fa-solid fa-laptop-code" style="color:var(--primary);"></i> Daftar Simulasi Tersedia Untuk Lembaga Anda</div>
         </div>
         <div id="studentAvailableExamsContainer" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:16px;"></div>
       </div>
@@ -4904,14 +4904,14 @@
       applySchoolBranding();
 
       const st = res.student;
-      document.getElementById('studentProfileBadge').innerHTML = `<i class="fa-solid fa-user-graduate"></i> ${escapeHtml(st.FullName)} (${escapeHtml(st.ClassName)})`;
+      document.getElementById('studentProfileBadge').innerHTML = `<i class="fa-solid fa-user-graduate"></i> ${escapeHtml(st.FullName)} (${escapeHtml(st.Lembaga || st.ClassName || '-')})`;
       document.getElementById('studentWelcomeTitle').textContent = `Selamat Datang, ${st.FullName}!`;
-      document.getElementById('studentWelcomeMeta').textContent = `NIS: ${st.NIS} • Kelas: ${st.ClassName} • Silakan pilih ujian yang sedang aktif di bawah ini.`;
+      document.getElementById('studentWelcomeMeta').textContent = `NIS: ${st.NIS} • Lembaga: ${st.Lembaga || st.ClassName || '-'} • Silakan pilih simulasi yang tersedia untuk lembaga Anda.`;
 
       const container = document.getElementById('studentAvailableExamsContainer');
       const exams = res.availableExams || [];
       if (exams.length === 0) {
-        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted);">Belum ada jadwal ujian untuk kelas Anda saat ini.</div>';
+        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; color:var(--text-muted);">Belum ada jadwal simulasi untuk lembaga Anda saat ini.</div>';
       } else {
         container.innerHTML = exams.map(ex => {
           const canStart = ex.HasActiveAttempt || (ex.IsScheduleOpen && ex.AttemptsUsed < ex.MaxAttempts);
@@ -5047,7 +5047,7 @@
       document.getElementById('examRunnerView').classList.remove('hidden');
 
       document.getElementById('runnerExamTitle').textContent = `${res.exam.ExamTitle} (${res.exam.SubjectName})`;
-      document.getElementById('runnerStudentIdentity').textContent = `Peserta: ${res.student.FullName} (${res.student.NIS} - ${res.student.ClassName})`;
+      document.getElementById('runnerStudentIdentity').textContent = `Peserta: ${res.student.FullName} (${res.student.NIS} - ${res.student.Lembaga || res.student.ClassName || '-'})`;
 
       _cheatCount = 0;
       const isSecurityOn = (parseV51Config().sec !== 0);
